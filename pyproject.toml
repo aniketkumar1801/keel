@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "keel"
+version = "0.1.0"
+description = "Personal financial OS built on CrewAI + Statis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "crewai>=0.80.0",
+    "statis-ai>=0.1.0",
+    "alpaca-py>=0.13.0",
+    "plaid-python>=14.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "click>=8.1",
+]
+
+[project.scripts]
+keel = "keel.scripts.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["keel"]
